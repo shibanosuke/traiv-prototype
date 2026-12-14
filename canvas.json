@@ -1,0 +1,230 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "操作できるプロトタイプ（再生して触る）",
+      "page": "mvp",
+      "is_interactive": true
+    },
+    {
+      "file": "Map.dc.html",
+      "x": 0,
+      "y": 1200,
+      "w": 390,
+      "h": 844,
+      "title": "マップ",
+      "page": "mvp",
+      "is_interactive": true
+    },
+    {
+      "file": "Sheet.dc.html",
+      "x": 470,
+      "y": 1200,
+      "w": 390,
+      "h": 844,
+      "title": "場所の詳細",
+      "page": "mvp",
+      "is_interactive": true
+    },
+    {
+      "file": "Journal.dc.html",
+      "x": 940,
+      "y": 1200,
+      "w": 390,
+      "h": 844,
+      "title": "Journal詳細",
+      "page": "mvp",
+      "is_interactive": true
+    },
+    {
+      "file": "Log.dc.html",
+      "x": 1410,
+      "y": 1200,
+      "w": 390,
+      "h": 844,
+      "title": "記録の振り返り",
+      "page": "mvp",
+      "is_interactive": true
+    },
+    {
+      "file": "Post.dc.html",
+      "x": 1880,
+      "y": 1200,
+      "w": 390,
+      "h": 844,
+      "title": "単体投稿",
+      "page": "mvp",
+      "is_interactive": true
+    },
+    {
+      "file": "Multi.dc.html",
+      "x": 2350,
+      "y": 1200,
+      "w": 390,
+      "h": 844,
+      "title": "つなげて投稿（旅行記の下書き）",
+      "page": "mvp",
+      "is_interactive": true
+    },
+    {
+      "file": "Plan.dc.html",
+      "x": 2820,
+      "y": 1200,
+      "w": 390,
+      "h": 844,
+      "title": "計画",
+      "page": "mvp",
+      "is_interactive": true
+    },
+    {
+      "file": "Full.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "操作できる全機能版（再生して触る）",
+      "page": "full",
+      "is_interactive": true
+    },
+    {
+      "file": "FGrid.dc.html",
+      "x": 0,
+      "y": 1200,
+      "w": 390,
+      "h": 844,
+      "title": "ホーム：画像グリッド",
+      "page": "full",
+      "is_interactive": true
+    },
+    {
+      "file": "FSheet.dc.html",
+      "x": 470,
+      "y": 1200,
+      "w": 390,
+      "h": 844,
+      "title": "マップ：場所の詳細",
+      "page": "full",
+      "is_interactive": true
+    },
+    {
+      "file": "FPlan.dc.html",
+      "x": 940,
+      "y": 1200,
+      "w": 390,
+      "h": 844,
+      "title": "計画（時間つき）",
+      "page": "full",
+      "is_interactive": true
+    },
+    {
+      "file": "FLearn.dc.html",
+      "x": 1410,
+      "y": 1200,
+      "w": 390,
+      "h": 844,
+      "title": "まなぶ",
+      "page": "full",
+      "is_interactive": true
+    },
+    {
+      "file": "FQuiz.dc.html",
+      "x": 1880,
+      "y": 1200,
+      "w": 390,
+      "h": 844,
+      "title": "認定テスト",
+      "page": "full",
+      "is_interactive": true
+    },
+    {
+      "file": "FRoute.dc.html",
+      "x": 2350,
+      "y": 1200,
+      "w": 390,
+      "h": 844,
+      "title": "ツール：経路検索",
+      "page": "full",
+      "is_interactive": true
+    },
+    {
+      "file": "FEvent.dc.html",
+      "x": 2820,
+      "y": 1200,
+      "w": 390,
+      "h": 844,
+      "title": "ツール：イベント検索",
+      "page": "full",
+      "is_interactive": true
+    },
+    {
+      "file": "FExplore.dc.html",
+      "x": 0,
+      "y": 2164,
+      "w": 390,
+      "h": 844,
+      "title": "さがす（検索と地図）",
+      "page": "full",
+      "is_interactive": true
+    },
+    {
+      "file": "FMap.dc.html",
+      "x": 470,
+      "y": 2164,
+      "w": 390,
+      "h": 844,
+      "title": "さがす：地図",
+      "page": "full",
+      "is_interactive": true
+    },
+    {
+      "file": "FTools.dc.html",
+      "x": 940,
+      "y": 2164,
+      "w": 390,
+      "h": 844,
+      "title": "ツール：一覧",
+      "page": "full",
+      "is_interactive": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": "fullscreens",
+      "x": 0,
+      "y": 964,
+      "w": 240,
+      "maxW": 3210,
+      "text": "主な画面",
+      "kind": "title1",
+      "page": "full"
+    },
+    {
+      "id": "screens",
+      "x": 0,
+      "y": 964,
+      "w": 240,
+      "maxW": 3210,
+      "text": "画面一覧",
+      "kind": "title1",
+      "page": "mvp"
+    }
+  ],
+  "launch": {
+    "view": "focused",
+    "file": "Full.dc.html"
+  },
+  "pages": [
+    {
+      "id": "full",
+      "name": "全機能版（5タブ）"
+    },
+    {
+      "id": "mvp",
+      "name": "MVP版（3タブ）"
+    }
+  ]
+}
