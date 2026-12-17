@@ -15,8 +15,8 @@ header p{margin:3px 0 0;font-size:12px;color:var(--mut)}
 #progressWrap{height:12px;background:#e3ecfa;border-radius:999px;margin:10px 18px 4px;overflow:hidden}
 #progress{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--pink));border-radius:999px;transition:width .45s cubic-bezier(.22,1,.36,1)}
 #stepLabel{font-size:12px;color:var(--mut);padding:2px 18px}
-main{flex:1;position:relative;overflow:hidden}
-.screen{position:absolute;inset:0;padding:14px 18px;display:flex;flex-direction:column;overflow:hidden}
+main{flex:1;min-height:0;position:relative;overflow:hidden}
+.screen{position:absolute;inset:0;padding:14px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .screen.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch}
 @keyframes slideIn{from{opacity:0;transform:translateX(46px)}to{opacity:1;transform:none}}
 @keyframes popIn{0%{opacity:0;transform:scale(.82) translateY(14px)}70%{opacity:1;transform:scale(1.04) translateY(-2px)}100%{opacity:1;transform:scale(1)}}
@@ -25,11 +25,11 @@ main{flex:1;position:relative;overflow:hidden}
 .phase{display:inline-block;background:#eef4ff;color:var(--blue);border-radius:999px;padding:3px 11px;font-size:12px;font-weight:700;align-self:flex-start}
 .q{font-size:25px;font-weight:800;line-height:1.35;margin:10px 0 6px}
 .qsub{font-size:14px;color:var(--mut);margin:0 0 16px;line-height:1.5}
-.opts{display:flex;flex-direction:column;gap:12px;flex:1;justify-content:center}
+.opts{display:flex;flex-direction:column;gap:12px;flex:none;justify-content:flex-start;padding-bottom:12px}
 .opt{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px 18px;font-size:19px;font-weight:700;text-align:left;cursor:pointer;box-shadow:0 3px 0 var(--line);transition:transform .08s,border-color .15s,background .15s}
 .opt:active{transform:translateY(3px);box-shadow:none}
 .opt.sel{border-color:var(--blue);background:#eef4ff}
-.chips{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
+.chips{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start;flex:none;padding-bottom:12px}
 .chip{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:13px 17px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 3px 0 var(--line);transition:transform .08s,background .15s,color .15s}
 .chip:active{transform:translateY(3px);box-shadow:none}
 .chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
@@ -1211,7 +1211,7 @@ const PHASE_LABEL={1:"まずは大まかに",2:"興味が高かったテーマ�
 // 質問フローは適応型: Phase1固定 → 回答でPhase2生成 → 回答でPhase3+最終問生成
 let flow=PHASE1.map(q=>({phase:1,multi:true,q:q.q,sub:q.sub,
   opts:q.opts.map(o=>({label:o[0],weights:o[1],topic:o[2]}))}));
-let answers=[], step=-1, generatedPhase=1, deepenedLabels=[];
+let answers=[], step=0, generatedPhase=1, deepenedLabels=[];
 let presetName=null, selectedResult=0, viewMode="flow"; // flow | hierarchy | places
 let weights={}, labelBoost={standard:0,local:0};
 function term(ax,v){return vocab.axes[ax]?.terms[v]}
@@ -1524,7 +1524,7 @@ function renderQuestion(){
     }
   });
   const back=document.getElementById("backBtn");
-  if(back)back.onclick=()=>{step--;render()};
+  if(back){if(step<=0)back.disabled=true;back.onclick=()=>{if(step>0){step--;render()}};}
   const next=document.getElementById("nextBtn");
   if(next)next.onclick=()=>advance();
   const skip=document.getElementById("skipBtn");
@@ -1627,7 +1627,7 @@ function renderResult(){
   footer.innerHTML=`<button class="btn sub" id="backBtn">もどる</button>
    <button class="btn main" id="againBtn">最初から</button>`;
   document.getElementById("backBtn").onclick=()=>{step=flow.length-1;render()};
-  document.getElementById("againBtn").onclick=()=>{resetFlow();step=-1;render()};
+  document.getElementById("againBtn").onclick=()=>{resetFlow();step=0;render()};
 }
 // ---- ハンバーガーメニュー（一本化: 質問・選択例・階層・場所一覧）----
 const drawerWrap=document.getElementById("drawerWrap");
