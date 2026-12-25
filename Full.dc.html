@@ -17,6 +17,7 @@ body{margin:0}
 a{color:#1551bd}a:hover{color:#1737c4}
 button{font-family:inherit;cursor:pointer;color:inherit}
 input,textarea{font-family:inherit}
+.hs{scrollbar-width:none;-ms-overflow-style:none}.hs::-webkit-scrollbar{display:none}
 </style>
 </helmet>
 <div style="width:100%;max-width:430px;margin:0 auto;height:100dvh;box-sizing:border-box;display:flex;flex-direction:column;position:relative;overflow:hidden;background:#ffffff;color:#141b33;font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN','Hiragino Sans',sans-serif;font-size:14px;line-height:1.5">
@@ -78,34 +79,39 @@ input,textarea{font-family:inherit}
 </sc-if>
 
 <sc-if value="{{ showPlaces }}" hint-placeholder-val="{{ true }}">
-<div style="flex:1;overflow-y:auto;background:#f3f4f9">
-  <sc-if value="{{ showFollowing }}" hint-placeholder-val="{{ false }}"><div style="background:#fff;padding:10px 14px;margin-bottom:10px"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:12px">フォロー中のユーザー</b><button onClick="{{ goFollowing }}" style="height:36px;border:0;background:none;color:#123f98;font-weight:500;font-size:12px">一覧で見る ›</button></div><div style="display:flex;gap:12px;overflow-x:auto"><sc-for list="{{ followingUsers }}" as="u" hint-placeholder-count="3"><button onClick="{{ u.open }}" style="border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;min-width:60px"><span style="{{ u.avatarStyle }}">{{ u.initial }}</span>{{ u.name }}</button></sc-for></div></div></sc-if>
+<div style="flex:1;overflow-y:auto;background:#fff">
+  <sc-if value="{{ showFollowing }}" hint-placeholder-val="{{ false }}"><div style="background:#fff;padding:10px 14px;border-bottom:8px solid #f3f4f9"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:12px">フォロー中のユーザー</b><button onClick="{{ goFollowing }}" style="height:36px;border:0;background:none;color:#123f98;font-weight:500;font-size:12px">一覧で見る ›</button></div><div class="hs" style="display:flex;gap:12px;overflow-x:auto"><sc-for list="{{ followingUsers }}" as="u" hint-placeholder-count="3"><button onClick="{{ u.open }}" style="border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;min-width:60px"><span style="{{ u.avatarStyle }}">{{ u.initial }}</span>{{ u.name }}</button></sc-for></div></div></sc-if>
   <sc-for list="{{ placeCards }}" as="c" hint-placeholder-count="2">
-  <article style="background:#fff;margin-bottom:10px">
-    <button onClick="{{ c.openPlace }}" aria-label="{{ c.name }}の詳細" style="position:relative;display:block;width:100%;border:0;padding:0;background:none">
-      <img src="{{ c.img }}" alt="{{ c.name }}のイメージイラスト" style="display:block;width:100%;height:230px;object-fit:cover">
-      <sc-if value="{{ c.must }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:12px;top:12px;background:#ffd467;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:700;color:#141b33">★ Must Visit</span></sc-if>
-      <sc-if value="{{ c.ad }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;right:12px;top:12px;background:rgba(255,255,255,.92);border-radius:6px;padding:0 8px;font-size:11px;color:#4a5272">広告</span></sc-if>
-    </button>
-    <div style="padding:8px 14px 0">
-      <div style="display:flex;align-items:flex-start;gap:6px">
-        <button onClick="{{ c.openPlace }}" style="flex:1;border:0;background:none;padding:4px 0;min-height:44px;text-align:left">
-          <span style="display:flex;align-items:center;gap:5px;font-size:20px;font-weight:700"><svg viewBox="0 0 24 24" width="19" height="19" fill="#1551bd" aria-hidden="true"><path d="M12 2a8 8 0 0 0-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 0 0-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"></path></svg>{{ c.name }}<span style="color:#1551bd">›</span></span>
-          <span style="display:block;font-size:12px;color:#5d6580;margin-top:1px">{{ c.kind }}</span>
-        </button>
-        <button onClick="{{ c.save }}" aria-label="{{ c.saveLabel }}" style="width:44px;height:44px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="24" height="24" fill="{{ c.saveFill }}" stroke="{{ c.saveStroke }}" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"></path></svg></button>
-      </div>
-      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:2px">
-        <sc-for list="{{ c.tags }}" as="tag" hint-placeholder-count="3"><span style="background:#e5edf9;color:#123f98;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:500">#{{ tag }}</span></sc-for>
-      </div>
-      <sc-if value="{{ c.near }}" hint-placeholder-val="{{ true }}">
-        <div style="display:inline-flex;align-items:center;gap:6px;margin-top:8px;border:1px solid #1551bd;border-radius:999px;padding:2px 10px;font-size:12px;color:#123f98"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="2"></circle></svg>{{ c.near }}</div>
-      </sc-if>
-      <p style="margin:8px 0 0">{{ c.desc }}</p>
+  <article style="padding:14px 0 14px;border-bottom:8px solid #f3f4f9">
+    <div style="display:flex;align-items:center;gap:6px;padding:0 4px 0 16px">
+      <button onClick="{{ c.openPlace }}" aria-label="{{ c.name }}の詳細" style="flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:48px;border:0;background:none;padding:0;text-align:left">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="#3d4358" aria-hidden="true" style="flex-shrink:0"><path d="M12 2a8 8 0 0 0-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 0 0-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"></path></svg>
+        <span style="min-width:0"><span style="display:block;font-size:19px;font-weight:700;line-height:1.3;color:#2a3045">{{ c.name }}</span><span style="display:block;font-size:11px;color:#6a7390">{{ c.kind }}</span></span>
+      </button>
+      <sc-if value="{{ c.must }}" hint-placeholder-val="{{ false }}"><span style="flex-shrink:0;background:#ffd467;border-radius:999px;padding:1px 9px;font-size:11px;font-weight:700;color:#141b33">★ Must</span></sc-if>
+      <sc-if value="{{ c.ad }}" hint-placeholder-val="{{ false }}"><span style="flex-shrink:0;border:1px solid #9aa3c4;border-radius:999px;padding:0 8px;font-size:10px;color:#4a5272">広告</span></sc-if>
+      <sc-if value="{{ c.saved }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" width="18" height="18" fill="#1551bd" stroke="#1551bd" stroke-width="2" stroke-linejoin="round" aria-label="保存済み" style="flex-shrink:0"><path d="M6 3h12v18l-6-4-6 4z"></path></svg></sc-if>
+      <button onClick="{{ c.menu }}" aria-label="{{ c.name }}のメニュー" style="flex-shrink:0;width:44px;height:44px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="#3d4358" aria-hidden="true"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg></button>
     </div>
-    <div style="padding:10px 14px 14px">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b style="font-size:12px;color:#4a5272">この場所の投稿　{{ c.count }}件</b><button onClick="{{ c.openPlace }}" style="height:32px;border:0;background:none;color:#123f98;font-weight:500;font-size:12px;padding:0">場所を見る ›</button></div>
-      <div style="display:flex;gap:6px;overflow-x:auto"><sc-for list="{{ c.tiles }}" as="t" hint-placeholder-count="3"><button onClick="{{ t.open }}" aria-label="{{ t.user }}の投稿" style="position:relative;flex:none;width:88px;height:88px;border:0;padding:0;border-radius:10px;overflow:hidden;background:#eef0f7"><img src="{{ t.img }}" alt="" style="display:block;width:100%;height:100%;object-fit:cover"><span style="{{ t.badge }}">{{ t.initial }}</span></button></sc-for></div>
+    <sc-if value="{{ c.menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;gap:8px;margin:2px 16px 6px;padding:8px;border-radius:16px;background:#f3f4f9">
+        <button onClick="{{ c.save }}" style="flex:1;height:40px;border:0;border-radius:12px;background:#fff;font-size:12px;font-weight:500;color:#123f98">{{ c.saveLabel }}</button>
+        <button onClick="{{ c.plan }}" style="flex:1;height:40px;border:0;border-radius:12px;background:#fff;font-size:12px;font-weight:500;color:#123f98">計画に追加</button>
+        <button onClick="{{ c.post }}" style="flex:1;height:40px;border:0;border-radius:12px;background:#1551bd;font-size:12px;font-weight:500;color:#fff">投稿する</button>
+      </div>
+    </sc-if>
+    <div class="hs" style="display:flex;gap:10px;overflow-x:auto;padding:6px 16px 10px;scroll-snap-type:x mandatory;scroll-padding-left:16px">
+      <sc-for list="{{ c.photos }}" as="ph" hint-placeholder-count="2"><button onClick="{{ ph.open }}" aria-label="{{ c.name }}の写真" style="{{ ph.style }}"><img src="{{ ph.img }}" alt="{{ c.name }}のイメージイラスト" style="display:block;width:100%;height:100%;object-fit:cover"></button></sc-for>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;padding:0 16px">
+      <sc-for list="{{ c.secs }}" as="s" hint-placeholder-count="2"><span style="{{ s.style }}">{{ s.label }}</span></sc-for>
+    </div>
+    <sc-if value="{{ c.near }}" hint-placeholder-val="{{ true }}">
+      <div style="display:inline-flex;align-items:center;gap:6px;margin:10px 16px 0;border:1px solid #1551bd;border-radius:999px;padding:2px 10px;font-size:11px;color:#123f98"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="2"></circle></svg>{{ c.near }}</div>
+    </sc-if>
+    <p style="margin:10px 16px 12px;font-size:14px;line-height:1.7;color:#3d4358">{{ c.desc }}</p>
+    <div class="hs" style="display:flex;gap:8px;overflow-x:auto;padding:0 16px">
+      <sc-for list="{{ c.tiles }}" as="t" hint-placeholder-count="3"><button onClick="{{ t.open }}" aria-label="{{ t.user }}の投稿" style="flex:none;width:158px;min-height:84px;text-align:left;border:0;border-radius:16px;background:#f5f6fb;padding:11px 12px;color:#2a3045"><span style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500"><span style="{{ t.dot }}"></span>{{ t.user }}</span><span style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px;font-size:11px;line-height:1.55;color:#5d6580">{{ t.text }}</span></button></sc-for>
     </div>
   </article>
   </sc-for>
@@ -114,35 +120,29 @@ input,textarea{font-family:inherit}
 
 <sc-if value="{{ isExplore }}" hint-placeholder-val="{{ false }}">
 <div style="flex-shrink:0;height:56px;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:0 16px;background:#1551bd;color:#fff"><img src="./assets/8249590556aed8c177dc616eb729419f.png" alt="traiv" style="height:24px;width:66px;display:block"><span style="width:1px;height:20px;background:rgba(255,255,255,.55)"></span><b style="font-size:16px">さがす</b></div>
-<div style="flex:1;overflow-y:auto;background:#f3f4f9;padding:12px;display:flex;flex-direction:column;gap:12px">
-  <section style="flex-shrink:0;background:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:14px">
-    <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">検索</b><button onClick="{{ exClear }}" style="height:36px;border:0;background:none;color:#123f98;font-weight:500;font-size:12px">条件をクリア</button></div>
-    <input aria-label="キーワード" placeholder="場所の名前・キーワード" value="{{ exQuery }}" onChange="{{ setExQuery }}" style="height:46px;box-sizing:border-box;border:0;border-radius:12px;background:#eef0f7;padding:0 14px;font-size:15px;color:#141b33">
-    <div><div style="font-size:12px;font-weight:500;color:#4a5272;margin-bottom:6px">地域（複数選べます）</div><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ exRegionChips }}" as="t" hint-placeholder-count="5"><button onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for></div></div>
-    <div><div style="font-size:12px;font-weight:500;color:#4a5272;margin-bottom:6px">カテゴリ</div><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ exCatChips }}" as="t" hint-placeholder-count="6"><button onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for></div></div>
-    <div><div style="font-size:12px;font-weight:500;color:#4a5272;margin-bottom:6px">ハッシュタグ（複数選べます）</div><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ exTagChips }}" as="t" hint-placeholder-count="12"><button onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for></div></div>
-    <button onClick="{{ toggleMust }}" style="{{ exMustStyle }}">★ Must Visit のみ</button>
-  </section>
-  <section style="flex-shrink:0;background:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px">
-    <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">地図</b><span style="font-size:12px;color:#5d6580">{{ exCount }}件</span></div>
-    <button onClick="{{ goExMap }}" aria-label="地図を開く" style="position:relative;width:338px;height:260px;border:0;padding:0;border-radius:12px;overflow:hidden;background:#f4f2ec"><svg viewBox="0 190 390 420" width="338" height="260" preserveAspectRatio="xMidYMin slice" style="position:absolute;left:0;top:0" aria-hidden="true">
-    <path d="M300 0C282 80 318 130 292 200C268 262 330 285 292 345C262 395 262 440 285 500C310 565 250 620 262 768H390V0Z" fill="#b9ddf3"></path>
-    <path d="M0 0H120C100 70 50 90 0 130ZM0 330C60 320 90 380 60 440C40 480 20 470 0 500ZM190 590C230 560 262 600 250 660C220 690 180 650 190 590Z" fill="#d3e8c8"></path>
-    <path d="M0 260C80 250 130 300 200 285S270 330 292 345M70 768C90 640 160 560 150 470S190 330 200 285S230 130 290 105M0 590C60 560 100 580 150 470M150 470L262 455" fill="none" stroke="#d8d4c8" stroke-width="11" stroke-linecap="round"></path>
-    <path d="M0 260C80 250 130 300 200 285S270 330 292 345M70 768C90 640 160 560 150 470S190 330 200 285S230 130 290 105M0 590C60 560 100 580 150 470M150 470L262 455" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"></path>
-    <path d="M250 0C262 90 215 150 205 230C195 300 90 360 100 480S40 650 30 768" fill="none" stroke="#6b7186" stroke-width="5"></path>
-    <path d="M250 0C262 90 215 150 205 230C195 300 90 360 100 480S40 650 30 768" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="9 9"></path>
-    <rect x="188" y="218" width="40" height="20" rx="4" fill="#ffffff" stroke="#6b7186" stroke-width="2"></rect>
-    <text x="182" y="233" text-anchor="end" font-size="12" font-weight="700" fill="#3d4358">熱海駅</text>
-    <text x="108" y="532" font-size="12" font-weight="700" fill="#3d4358">来宮方面</text>
-    <text x="335" y="610" font-size="14" font-weight="700" fill="#2d6f98" letter-spacing="4">相模湾</text>
-  </svg><sc-for list="{{ exDots }}" as="d" hint-placeholder-count="6"><span style="{{ d.style }}"></span></sc-for><span style="position:absolute;left:10px;bottom:10px;height:40px;display:flex;align-items:center;gap:6px;border-radius:999px;background:#1551bd;color:#fff;padding:0 16px;font-weight:500;font-size:13px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"></path></svg>地図で見る</span></button>
-  </section>
-  <section style="flex-shrink:0;background:#fff;border-radius:16px;padding:14px">
-    <b style="font-size:17px">検索結果　{{ exCount }}件</b>
-    <sc-for list="{{ exResults }}" as="r" hint-placeholder-count="4"><button onClick="{{ r.open }}" style="width:100%;display:flex;gap:12px;text-align:left;border:0;border-bottom:1px solid #eef0f7;background:none;padding:12px 0"><img src="{{ r.img }}" alt="" style="width:76px;height:76px;border-radius:12px;object-fit:cover;flex-shrink:0"><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="display:flex;gap:6px;align-items:center"><b>{{ r.name }}</b><sc-if value="{{ r.must }}" hint-placeholder-val="{{ false }}"><span style="background:#ffd467;border-radius:6px;padding:0 6px;font-size:11px;font-weight:500">★</span></sc-if></span><span style="font-size:12px;color:#5d6580">{{ r.sub }}</span><span style="font-size:12px;color:#123f98">{{ r.tags }}</span></span></button></sc-for>
-    <sc-if value="{{ exEmpty }}" hint-placeholder-val="{{ false }}"><p style="color:#5d6580;margin:12px 0 0">条件に合う場所がありません。条件をゆるめてみてください。</p></sc-if>
-  </section>
+<div style="flex:1;overflow-y:auto;background:#fff;padding:14px 16px 28px">
+  <label style="display:flex;align-items:center;gap:12px;height:54px;box-sizing:border-box;border-radius:999px;background:#fff;box-shadow:0 3px 14px rgba(20,27,51,.16);padding:0 20px;margin:2px 2px 0">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#3d4358" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex-shrink:0"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.8-3.8"></path></svg>
+    <input aria-label="キーワード" placeholder="地名・場所の名前・キーワード" value="{{ exQuery }}" onChange="{{ setExQuery }}" style="flex:1;min-width:0;height:44px;border:0;background:none;outline:0;font-size:16px;color:#2a3045">
+  </label>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><b style="font-size:13px;color:#4a5272">絞り込み</b><button onClick="{{ exClear }}" style="height:36px;border:0;background:none;color:#123f98;font-weight:500;font-size:12px">条件をクリア</button></div>
+  <div style="font-size:11px;color:#6a7390;margin:2px 0 6px">エリア（複数選べます）</div>
+  <div class="hs" style="display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px"><sc-for list="{{ exRegionChips }}" as="t" hint-placeholder-count="6"><button onClick="{{ t.pick }}" style="{{ t.wrap }}"><sc-if value="{{ t.on }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3d4358" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.500"></path></svg></sc-if><span style="{{ t.label }}">{{ t.text }}</span></button></sc-for></div>
+  <div style="font-size:11px;color:#6a7390;margin:8px 0 6px">ジャンル</div>
+  <div class="hs" style="display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px"><sc-for list="{{ exGenreChips }}" as="t" hint-placeholder-count="6"><button onClick="{{ t.pick }}" style="{{ t.wrap }}"><sc-if value="{{ t.on }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3d4358" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.500"></path></svg></sc-if><span style="{{ t.label }}">{{ t.text }}</span></button></sc-for></div>
+  <div style="font-size:11px;color:#6a7390;margin:8px 0 6px">ハッシュタグ</div>
+  <div class="hs" style="display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px"><sc-for list="{{ exTagChips }}" as="t" hint-placeholder-count="10"><button onClick="{{ t.pick }}" style="{{ t.wrap }}"><sc-if value="{{ t.on }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3d4358" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.500"></path></svg></sc-if><span style="{{ t.label }}">{{ t.text }}</span></button></sc-for></div>
+  <div style="display:flex;gap:8px;align-items:center;margin-top:8px"><button onClick="{{ toggleMust }}" style="{{ exMustStyle }}">★ Must Visit のみ</button><span style="flex:1"></span><button onClick="{{ goExMap }}" aria-label="地図で見る" style="height:40px;display:flex;align-items:center;gap:6px;border:0;border-radius:999px;background:#1551bd;color:#fff;padding:0 16px;font-weight:500;font-size:13px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"></path></svg>地図で見る</button></div>
+  <div style="margin-top:6px;font-size:12px;color:#6a7390">{{ exCount }}件の場所</div>
+  <sc-for list="{{ exGroups }}" as="g" hint-placeholder-count="2">
+    <div style="margin-top:14px">
+      <sc-if value="{{ g.hasHead }}" hint-placeholder-val="{{ true }}"><button onClick="{{ g.pick }}" aria-label="{{ g.text }}の絞り込みを外す" style="{{ g.wrap }}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3d4358" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.500"></path></svg><span style="{{ g.label }}">{{ g.text }}</span></button></sc-if>
+      <sc-if value="{{ g.noHead }}" hint-placeholder-val="{{ false }}"><b style="font-size:15px">すべての結果</b></sc-if>
+      <sc-for list="{{ g.items }}" as="r" hint-placeholder-count="3"><button onClick="{{ r.open }}" style="width:100%;display:flex;gap:14px;align-items:center;text-align:left;border:0;border-bottom:1px solid #e1e4ee;background:none;padding:14px 0;color:#2a3045"><img src="{{ r.img }}" alt="" style="width:88px;height:88px;border-radius:18px;object-fit:cover;flex-shrink:0"><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:5px"><span style="display:flex;align-items:center;gap:6px"><span style="font-size:17px;font-weight:500;line-height:1.3">{{ r.name }}</span><sc-if value="{{ r.must }}" hint-placeholder-val="{{ false }}"><span style="background:#ffd467;border-radius:999px;padding:0 7px;font-size:10px;font-weight:700">★</span></sc-if></span><span style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;line-height:1.55;color:#4a5272"><span style="{{ r.pill }}">{{ r.cat }}</span> {{ r.desc }}</span></span></button></sc-for>
+    </div>
+  </sc-for>
+  <sc-if value="{{ exEmpty }}" hint-placeholder-val="{{ false }}"><p style="color:#5d6580;margin:20px 0 0">条件に合う場所がありません。条件をゆるめてみてください。</p></sc-if>
+  <p style="margin:18px 0 0;font-size:11px;color:#8a92aa">場所・店舗の情報はサンプルです。</p>
 </div>
 </sc-if>
 
@@ -170,7 +170,7 @@ input,textarea{font-family:inherit}
 
   <div style="position:absolute;left:12px;right:12px;top:12px;display:flex;flex-direction:column;gap:8px">
     <div style="display:flex;gap:8px"><button onClick="{{ back }}" aria-label="戻る" style="width:48px;height:48px;flex-shrink:0;border:0;border-radius:14px;background:#fff;box-shadow:0 3px 14px rgba(20,27,51,.18);font-size:28px;color:#141b33">‹</button><input aria-label="場所を検索" placeholder="場所を検索" value="{{ mapQuery }}" onChange="{{ setMapQuery }}" style="flex:1;min-width:0;height:48px;box-sizing:border-box;border:0;border-radius:14px;padding:0 16px;font-size:15px;box-shadow:0 3px 14px rgba(20,27,51,.18);background:#fff;color:#141b33"></div>
-    <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px">
+    <div class="hs" style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px">
       <sc-for list="{{ mapChips }}" as="ch" hint-placeholder-count="5"><button onClick="{{ ch.pick }}" style="{{ ch.style }}">{{ ch.label }}</button></sc-for>
     </div>
   </div>
@@ -186,37 +186,41 @@ input,textarea{font-family:inherit}
       <button onClick="{{ toggleSheet }}" aria-label="詳細の表示を切り替え" style="width:140px;height:30px;border:0;background:none;display:flex;justify-content:center;align-items:center"><span style="width:44px;height:5px;border-radius:9px;background:#c5cadb"></span></button>
       <button onClick="{{ closeSheet }}" aria-label="閉じる" style="position:absolute;right:4px;top:0;width:44px;height:44px;border:0;background:none;font-size:22px">×</button>
     </div>
-    <div style="flex:1;overflow-y:auto;padding:0 16px 16px">
-      <div style="font-size:20px;font-weight:700;padding-right:36px">{{ sel.name }}</div>
-      <div style="font-size:12px;color:#5d6580">{{ sel.kind }}</div>
-      <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">
-        <sc-if value="{{ sel.must }}" hint-placeholder-val="{{ false }}"><span style="background:#ffd467;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:700">★ Must Visit</span></sc-if>
-        <sc-for list="{{ sel.tags }}" as="tag" hint-placeholder-count="3"><span style="background:#e5edf9;color:#123f98;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:500">#{{ tag }}</span></sc-for>
+    <div style="flex:1;overflow-y:auto;padding:0 18px 20px">
+      <div style="display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;padding-right:36px">
+        <span style="font-size:24px;font-weight:700;line-height:1.35;color:#2a3045">{{ sel.name }}</span>
+        <span style="display:flex;align-items:center;gap:3px;font-size:12px;color:#4a5272"><svg viewBox="0 0 24 24" width="15" height="15" fill="#3d4358" aria-hidden="true"><path d="M12 2a8 8 0 0 0-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 0 0-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"></path></svg>{{ sel.addr }}</span>
       </div>
-      <div style="display:flex;gap:8px;margin-bottom:12px">
+      <div class="hs" style="display:flex;gap:10px;overflow-x:auto;margin:12px -18px 0;padding:0 18px 4px;scroll-snap-type:x mandatory;scroll-padding-left:16px">
+        <sc-for list="{{ sel.photos }}" as="ph" hint-placeholder-count="2"><img src="{{ ph.img }}" alt="{{ sel.name }}のイメージイラスト" style="{{ ph.style }}"></sc-for>
+      </div>
+      <p style="margin:12px 4px 10px;font-size:15px;font-weight:500;line-height:1.75;color:#2a3045">{{ sel.desc }}</p>
+      <div style="display:flex;gap:8px;margin-bottom:14px">
         <button onClick="{{ sel.save }}" style="{{ sel.saveStyle }}">{{ sel.saveLabel }}</button>
-        <button onClick="{{ sel.plan }}" style="flex:1;height:44px;border-radius:12px;border:1.5px solid #1551bd;background:#fff;color:#123f98;font-weight:500">計画に追加</button>
-        <button onClick="{{ goSingle }}" style="flex:1;height:44px;border-radius:12px;border:0;background:#1551bd;color:#fff;font-weight:500">投稿する</button>
+        <button onClick="{{ sel.plan }}" style="flex:1;height:44px;border-radius:999px;border:1.5px solid #1551bd;background:#fff;color:#123f98;font-weight:500">計画に追加</button>
+        <button onClick="{{ goSingle }}" style="flex:1;height:44px;border-radius:999px;border:0;background:#1551bd;color:#fff;font-weight:500">投稿する</button>
       </div>
-      <img src="{{ sel.img }}" alt="{{ sel.name }}のイメージイラスト" style="display:block;width:100%;height:150px;object-fit:cover;border-radius:12px">
-      <p style="margin:10px 0">{{ sel.desc }}</p>
-      <sc-if value="{{ sel.intro }}" hint-placeholder-val="{{ false }}"><div style="background:#fff7df;border-radius:12px;padding:10px 12px;margin-bottom:10px"><div style="display:flex;gap:8px;align-items:center;font-size:12px;font-weight:500"><span style="background:#ffd467;border-radius:6px;padding:1px 8px;font-size:11px;font-weight:700">エキスパート：社寺</span>haru_trip の紹介文</div><div style="font-size:13px">鳥居をくぐる前に一礼を。大楠は少し離れて全体を見ると、大きさがよく分かります。</div></div></sc-if>
-      <sc-if value="{{ myIntro }}" hint-placeholder-val="{{ false }}"><div style="background:#e5edf9;border-radius:12px;padding:10px 12px;margin-bottom:10px"><div style="font-size:12px;font-weight:500">あなたの紹介文</div><div style="font-size:13px">{{ myIntro }}</div></div></sc-if>
-      <sc-if value="{{ canWrite }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px"><textarea rows="3" aria-label="場所の紹介文" placeholder="エキスパートとして、この場所の紹介文を書く" value="{{ introDraft }}" onChange="{{ setIntro }}" style="border:1px solid #cdd2e3;border-radius:10px;padding:10px 12px;resize:none;color:#141b33"></textarea><button onClick="{{ publishIntro }}" style="height:44px;flex-shrink:0;border:1.5px solid #1551bd;border-radius:12px;background:#fff;color:#123f98;font-weight:500;padding:0 14px">紹介文を掲載する</button></div></sc-if>
-      <sc-if value="{{ needExpert }}" hint-placeholder-val="{{ false }}"><button onClick="{{ goQuizShrine }}" style="width:100%;min-height:44px;margin-bottom:10px;border:1.5px dashed #9aa3c4;border-radius:12px;background:none;font-size:12px;font-weight:500">社寺のテストに合格すると紹介文を書けます ›</button></sc-if>
-      <sc-if value="{{ sheetPeek }}" hint-placeholder-val="{{ true }}"><button onClick="{{ toggleSheet }}" style="width:100%;height:44px;border:0;background:#f3f4f9;border-radius:12px;font-weight:500">この場所の投稿をすべて見る</button></sc-if>
+      <sc-if value="{{ sheetPeek }}" hint-placeholder-val="{{ true }}"><button onClick="{{ toggleSheet }}" style="width:100%;height:44px;border:0;background:#f3f4f9;border-radius:999px;font-weight:500">詳しく見る・この場所の投稿</button></sc-if>
       <sc-if value="{{ sheetFull }}" hint-placeholder-val="{{ false }}">
-        <div style="font-weight:700;margin:14px 0 4px">この場所の投稿</div>
+        <sc-for list="{{ sel.secs }}" as="s" hint-placeholder-count="2">
+          <div style="margin-top:6px"><span style="{{ s.style }}">{{ s.label }}</span></div>
+          <p style="margin:10px 4px 16px;font-size:14px;line-height:1.85;color:#4a5272">{{ s.text }}</p>
+        </sc-for>
+        <sc-if value="{{ sel.intro }}" hint-placeholder-val="{{ false }}"><div style="background:#fff7df;border-radius:16px;padding:12px 14px;margin-bottom:12px"><div style="display:flex;gap:8px;align-items:center;font-size:12px;font-weight:500"><span style="background:#ffd467;border-radius:999px;padding:1px 9px;font-size:11px;font-weight:700">エキスパート：社寺</span>haru_trip の紹介文</div><div style="font-size:13px;line-height:1.7;margin-top:4px">鳥居をくぐる前に一礼を。大楠は少し離れて全体を見ると、大きさがよく分かります。</div></div></sc-if>
+        <sc-if value="{{ myIntro }}" hint-placeholder-val="{{ false }}"><div style="background:#e5edf9;border-radius:16px;padding:12px 14px;margin-bottom:12px"><div style="font-size:12px;font-weight:500">あなたの紹介文</div><div style="font-size:13px">{{ myIntro }}</div></div></sc-if>
+        <sc-if value="{{ canWrite }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px"><textarea rows="3" aria-label="場所の紹介文" placeholder="エキスパートとして、この場所の紹介文を書く" value="{{ introDraft }}" onChange="{{ setIntro }}" style="border:1px solid #cdd2e3;border-radius:14px;padding:10px 12px;resize:none;color:#141b33"></textarea><button onClick="{{ publishIntro }}" style="height:44px;flex-shrink:0;border:1.5px solid #1551bd;border-radius:999px;background:#fff;color:#123f98;font-weight:500;padding:0 14px">紹介文を掲載する</button></div></sc-if>
+        <sc-if value="{{ needExpert }}" hint-placeholder-val="{{ false }}"><button onClick="{{ goQuizShrine }}" style="width:100%;min-height:44px;margin-bottom:12px;border:1.5px dashed #9aa3c4;border-radius:14px;background:none;font-size:12px;font-weight:500">社寺のテストに合格すると紹介文を書けます ›</button></sc-if>
+        <div style="font-weight:700;margin:6px 0 8px">この場所の投稿</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
         <sc-for list="{{ sel.posts }}" as="q" hint-placeholder-count="3">
-          <div style="display:flex;gap:12px;padding:12px 0;border-top:1px solid #e4e7f1">
-            <img src="{{ q.img }}" alt="投稿写真" style="width:84px;height:84px;object-fit:cover;border-radius:10px;flex-shrink:0">
-            <div style="flex:1;min-width:0">
-              <div style="font-size:12px;font-weight:500">{{ q.user }}</div>
-              <div style="font-size:13px">{{ q.text }}</div>
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><span style="font-size:12px;color:#123f98">{{ q.tags }}</span><button onClick="{{ q.like }}" style="{{ q.style }}">♥ {{ q.likes }}</button></div>
-            </div>
+          <div style="border-radius:16px;background:#f5f6fb;padding:12px 14px">
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500"><span style="{{ q.dot }}"></span>{{ q.user }}<span style="flex:1"></span><button onClick="{{ q.like }}" style="{{ q.style }}">♥ {{ q.likes }}</button></div>
+            <div style="font-size:13px;line-height:1.65;margin-top:4px;color:#3d4358">{{ q.text }}</div>
+            <div style="font-size:11px;color:#123f98;margin-top:4px">{{ q.tags }}</div>
           </div>
         </sc-for>
+        </div>
+        <p style="margin:16px 0 0;font-size:11px;color:#8a92aa">場所の説明文・投稿はサンプルです。</p>
       </sc-if>
     </div>
   </div>
@@ -288,7 +292,7 @@ input,textarea{font-family:inherit}
 <div style="display:flex;gap:4px;align-items:center;padding:10px 14px 10px 4px;background:#1551bd;color:#fff"><button onClick="{{ back }}" aria-label="戻る" style="width:44px;height:44px;border:0;background:none;font-size:28px">‹</button><input aria-label="ユーザーを検索" placeholder="ユーザーを検索" value="{{ userQuery }}" onChange="{{ setUserQuery }}" style="flex:1;height:44px;border:0;border-radius:12px;background:#eef0f7;padding:0 14px;font-size:15px;color:#141b33"></div>
 <div style="flex:1;overflow-y:auto;padding:8px 16px">
   <button onClick="{{ goExplore }}" style="height:44px;border:0;background:none;padding:0;color:#123f98;font-weight:500">場所を探すなら「さがす」へ ›</button>
-  <div style="display:flex;gap:6px;overflow-x:auto;flex-shrink:0;padding:2px 0"><sc-for list="{{ userFilters }}" as="t" hint-placeholder-count="2"><button onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for></div>
+  <div class="hs" style="display:flex;gap:6px;overflow-x:auto;flex-shrink:0;padding:2px 0"><sc-for list="{{ userFilters }}" as="t" hint-placeholder-count="2"><button onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for></div>
   <sc-for list="{{ users }}" as="u" hint-placeholder-count="4">
     <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #e4e7f1"><div style="{{ u.avatarStyle }}">{{ u.initial }}</div><div style="flex:1"><button onClick="{{ u.open }}" style="border:0;background:none;padding:0;min-height:30px;font-weight:700;font-size:14px">{{ u.name }} ›</button><div style="font-size:12px;color:#5d6580">{{ u.bio }}</div><button onClick="{{ goJournal }}" style="border:0;background:none;padding:4px 0;min-height:30px;color:#123f98;font-size:12px;font-weight:500">記録を見る ›</button></div><button onClick="{{ u.follow }}" style="{{ u.followStyle }}">{{ u.followLabel }}</button></div>
   </sc-for>
@@ -342,7 +346,7 @@ input,textarea{font-family:inherit}
   <label style="display:flex;flex-direction:column;gap:4px;font-weight:500;font-size:12px">コメント（必須）<textarea rows="3" placeholder="その場所での経験や、おすすめしたいこと" style="border:1px solid #cdd2e3;border-radius:10px;padding:10px 12px;font-size:14px;resize:none;color:#141b33"></textarea></label>
   <div><div style="font-weight:500;font-size:12px;margin-bottom:6px">ハッシュタグ（3〜6個）：{{ tagCount }}個選択中</div><div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ postTags }}" as="t" hint-placeholder-count="8"><button onClick="{{ t.pick }}" style="{{ t.style }}">#{{ t.label }}</button></sc-for></div></div>
   <div><div style="font-weight:500;font-size:12px;margin-bottom:6px">公開範囲</div><div style="display:flex;background:#eef0f7;border-radius:12px;padding:3px"><sc-for list="{{ visibility }}" as="v" hint-placeholder-count="3"><button onClick="{{ v.pick }}" style="{{ v.style }}">{{ v.label }}</button></sc-for></div></div>
-  <div><div style="font-weight:500;font-size:12px;margin-bottom:6px">ほかの記録とつなげる</div><div style="display:flex;gap:6px;overflow-x:auto;flex-shrink:0;padding:2px 0"><sc-for list="{{ linkChoices }}" as="t" hint-placeholder-count="3"><button onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for></div></div>
+  <div><div style="font-weight:500;font-size:12px;margin-bottom:6px">ほかの記録とつなげる</div><div class="hs" style="display:flex;gap:6px;overflow-x:auto;flex-shrink:0;padding:2px 0"><sc-for list="{{ linkChoices }}" as="t" hint-placeholder-count="3"><button onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for></div></div>
   <button onClick="{{ submit }}" style="height:50px;flex-shrink:0;border:0;border-radius:14px;background:#1551bd;color:#fff;font-weight:700;font-size:15px">投稿する</button>
 </div>
 </sc-if>
@@ -366,7 +370,7 @@ input,textarea{font-family:inherit}
 </sc-if>
 
 <sc-if value="{{ isLearn }}" hint-placeholder-val="{{ false }}">
-<div style="flex-shrink:0;height:56px;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:0 16px;background:#1551bd;color:#fff"><img src="./assets/8249590556aed8c177dc616eb729419f.png" alt="traiv" style="height:24px;width:66px;display:block"><span style="width:1px;height:20px;background:rgba(255,255,255,.55)"></span><b style="font-size:16px">まなぶ</b></div><div style="flex-shrink:0;padding:10px 16px;border-bottom:1px solid #e4e7f1"><div style="display:flex;gap:6px;overflow-x:auto;flex-shrink:0;padding:2px 0"><sc-for list="{{ learnCats }}" as="t" hint-placeholder-count="6"><button onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for></div></div>
+<div style="flex-shrink:0;height:56px;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:0 16px;background:#1551bd;color:#fff"><img src="./assets/8249590556aed8c177dc616eb729419f.png" alt="traiv" style="height:24px;width:66px;display:block"><span style="width:1px;height:20px;background:rgba(255,255,255,.55)"></span><b style="font-size:16px">まなぶ</b></div><div style="flex-shrink:0;padding:10px 16px;border-bottom:1px solid #e4e7f1"><div class="hs" style="display:flex;gap:6px;overflow-x:auto;flex-shrink:0;padding:2px 0"><sc-for list="{{ learnCats }}" as="t" hint-placeholder-count="6"><button onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for></div></div>
 <div style="flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px">
   <div style="flex-shrink:0;background:#141b33;color:#fff;border-radius:14px;padding:12px 14px"><div style="font-size:12px">あなたのエキスパートバッジ</div><div style="font-weight:700;color:#ffd467">{{ myBadges }}</div></div>
   <sc-for list="{{ lessons }}" as="l" hint-placeholder-count="3"><button onClick="{{ l.open }}" style="flex-shrink:0;display:flex;gap:12px;align-items:center;text-align:left;border:1px solid #e0e4f0;border-radius:14px;background:#fff;padding:10px"><img src="{{ l.img }}" alt="" style="width:84px;height:84px;border-radius:10px;object-fit:cover;flex-shrink:0"><span style="flex:1"><span style="display:block;font-size:11px;font-weight:500;color:#123f98">{{ l.cat }}</span><span style="display:block;font-weight:700">{{ l.title }}</span><span style="display:block;font-size:12px;color:#5d6580">{{ l.status }}</span></span></button></sc-for>
@@ -477,8 +481,38 @@ const PLACES = {
 };
 const RC = {beach:['熱海','自然・景観'],castle:['熱海','体験・レジャー'],shrine:['熱海','歴史・文化'],kiunkaku:['熱海','歴史・文化'],moa:['熱海','歴史・文化'],food:['熱海','グルメ'],hanabi:['熱海','体験・レジャー'],cafe:['熱海','カフェ'],nakamise:['熱海','ショッピング'],miho:['静岡市','自然・景観'],
   sensoji:['東京','歴史・文化'],shibuya:['東京','体験・レジャー'],uenocafe:['東京','カフェ'],daibutsu:['鎌倉・湘南','歴史・文化'],enoshima:['鎌倉・湘南','自然・景観'],mm21:['横浜','体験・レジャー'],chukagai:['横浜','グルメ']};
+Object.assign(PLACES, {
+  haru:{name:'HARU COSMETICS',kind:'韓国コスメ・東京都新宿区',img:'street',tags:['韓国コスメ','買い物','トレンド'],desc:'パステルピンクの外観とネオンサインが目を引く、路地裏の可愛らしいセレクトショップ。リップやチークなど韓国発のコスメが並びます。'},
+  halal:{name:'AL-BARAKAH HALAL',kind:'アジア食品店・東京都新宿区',img:'food',tags:['南アジア','食材','ハラール'],desc:'店頭の路上にまでせり出したコンテナには、新鮮な青唐辛子、オクラ、巨大な麻袋に入ったバスマティライスなどが並ぶ食材店。'},
+  mannen:{name:'万年湯',kind:'銭湯・東京都新宿区',img:'night',tags:['銭湯','リラックス','昔ながら'],desc:'湿度の異なる風呂、ジェット風呂、自動販売機がある昔ながらの銭湯。昭和銭湯の雰囲気を残す建物も見どころです。'},
+  minaka:{name:'皆中稲荷神社',kind:'神社・仏閣・東京都新宿区',img:'shrine',tags:['神社・仏閣','御利益','昔ながら'],must:true,desc:'「よく当たる（皆中＝みなあたる）」神社として知られ、宝くじや抽選・チケット当選、勝負事などの祈願で訪れる人が多い神社です。'}
+});
+const RC2 = {haru:['新宿・新大久保','ショッピング'],halal:['新宿・新大久保','グルメ'],mannen:['新宿・新大久保','体験・レジャー'],minaka:['新宿・新大久保','歴史・文化']};
+Object.keys(RC2).forEach((k) => { RC[k] = RC2[k]; });
 Object.keys(RC).forEach((k) => { PLACES[k].region = RC[k][0]; PLACES[k].category = RC[k][1]; });
-const REGIONS = ['東京','横浜','鎌倉・湘南','熱海','静岡市'];
+const EXTRA_GRP = {shrine:['神社・仏閣'],sensoji:['神社・仏閣'],daibutsu:['神社・仏閣'],haru:['韓国コスメ'],halal:['外国文化 - 南アジア'],mannen:['銭湯'],minaka:['神社・仏閣']};
+Object.keys(PLACES).forEach((k) => { PLACES[k].grps = [PLACES[k].category].concat(EXTRA_GRP[k] || []); });
+const GROUPS = ['グルメ','カフェ','自然・景観','歴史・文化','ショッピング','体験・レジャー','神社・仏閣','韓国コスメ','外国文化 - 南アジア','銭湯'];
+const GC = {'グルメ':['#fdf0e0','#b85a00'],'カフェ':['#f3e9dd','#8a5a2b'],'自然・景観':['#e3f4ee','#0b7a63'],'歴史・文化':['#fdecea','#c4372a'],'ショッピング':['#efe9fa','#6a3fb5'],'体験・レジャー':['#e3f1fa','#0b6fae'],'神社・仏閣':['#f8e1e1','#b03030'],'韓国コスメ':['#fbe8f1','#c2336b'],'外国文化 - 南アジア':['#e6edfb','#2b4fa6'],'銭湯':['#fde8d8','#b85a00']};
+const SC = {'歴史':['#fdebd9','#9a4a10'],'文化':['#fbe6f0','#a02a63'],'自然':['#e3f4ee','#0b7a63'],'体験':['#e3f1fa','#0b6fae'],'建築':['#e8eefb','#2b4fa6'],'グルメ':['#fdf0e0','#b85a00'],'韓国コスメ':['#fbe8f1','#c2336b']};
+const secColor = (path) => SC[path.split(' - ')[0]] || GC[path] || ['#e5edf9','#123f98'];
+const SECS = {
+  shrine:[['歴史 - 神社 - パワースポット','参道を進んだ先の本殿のほか、境内には願い事にまつわる社もあります。参拝のあとは周囲をゆっくり歩いてみてください。'],['自然 - 巨樹 - 大楠','境内の大楠は樹齢2000年を超えるといわれ、国の天然記念物に指定されています。木漏れ日の中で見上げると、その大きさが実感できます。']],
+  kiunkaku:[['歴史 - 近代 - 別荘建築','熱海が温泉保養地として栄えた時代の別荘を、文化施設として公開しています。和館と洋館それぞれに意匠が凝らされています。'],['文化 - 文学 - 文豪ゆかりの地','かつて文人たちが滞在した宿としても知られ、館内には当時を伝える部屋が残ります。庭園を眺めながらの休憩もおすすめです。']],
+  beach:[['自然 - 海岸 - 砂浜','市街地に面した砂浜で、夜はライトアップされます。朝の散歩から夕暮れの海辺まで、時間帯によって表情が変わります。'],['体験 - イベント - 花火','花火大会の会場周辺として知られ、開催日には多くの人が集まります。']],
+  castle:[['体験 - 展望 - 相模湾','高台の展望台から相模湾と街並みを見渡せます。天気のよい日は遠くまで見通せます。'],['文化 - 展示 - 家族向け','館内には展示もあり、家族連れでも楽しめます。']],
+  moa:[['文化 - 美術 - 展示','海を望む高台の美術館で、日本や東洋の美術品を中心に展示しています。'],['建築 - 景観 - 展望','館内からの眺望もみどころで、展示とあわせて景色を楽しめます。']],
+  haru:[['韓国コスメ','リップ、チーク、スキンケアまで、韓国発のブランドを幅広く扱うセレクトショップ。店員さんに色の相談もできます。']],
+  halal:[['外国文化 - 南アジア','香辛料や豆、米、冷凍の惣菜など、南アジアの家庭料理に欠かせない食材が揃います。見ているだけでも旅気分になれます。']],
+  mannen:[['体験 - 銭湯 - 昔ながら','種類の違う風呂が並び、旅の疲れをほぐせます。湯上がりの飲み物も楽しみのひとつです。']],
+  minaka:[['歴史 - 神社 - 御利益','江戸時代から「皆中（みなあたる）」の名で信仰を集めてきたと伝わります。参拝のあと、周辺の路地を歩くのもおすすめです。']]
+};
+const ADDR = {shrine:'静岡県熱海市西山町',kiunkaku:'静岡県熱海市昭和町',moa:'静岡県熱海市桃山町',beach:'静岡県熱海市東海岸町',haru:'東京都新宿区大久保',halal:'東京都新宿区百人町',mannen:'東京都新宿区大久保',minaka:'東京都新宿区百人町'};
+const addrOf = (k) => ADDR[k] || PLACES[k].kind.split('・').filter((x, i) => i > 0 && x !== '架空の店舗').join(' ');
+const secsOf = (k) => (SECS[k] || [[PLACES[k].category.replace('・', ' - '), '「' + PLACES[k].tags.join('」「') + '」がキーワードの場所です。同じタグの場所から、次の行き先を探すこともできます。']]).map((x) => ({ path:x[0], text:x[1] }));
+const secPill = (path) => { const c = secColor(path); return `display:inline-block;border-radius:999px;padding:3px 14px;font-size:12px;font-weight:500;background:${c[0]};color:${c[1]}`; };
+const photosOf = (k) => { const l = [PLACES[k].img]; POSTS_ALL().filter((p) => p.place === k).forEach((p) => { if (l.indexOf(p.img) < 0) l.push(p.img); }); ['street','garden','beach'].forEach((f) => { if (l.length < 2 && l.indexOf(f) < 0) l.push(f); }); return l.slice(0, 4); };
+const REGIONS = ['東京','新宿・新大久保','横浜','鎌倉・湘南','熱海','静岡市'];
 const CATS = [['グルメ','#b85a00'],['カフェ','#8a5a2b'],['自然・景観','#0b7a63'],['歴史・文化','#c4372a'],['ショッピング','#7b4bc4'],['体験・レジャー','#0b6fae']];
 const TOOLS = [
   ['route','経路検索','M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 17h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7','b'],
@@ -525,6 +559,7 @@ const POSTS = [
   {id:20,u:'minato',when:'2か月前',place:'miho',img:'beach',likes:47,text:'松並木を抜けた先の砂浜。'},
   {id:21,u:'haru',when:'2か月前',place:'hanabi',img:'beach',likes:29,text:'打ち上げ前の浜辺。場所取りは早めに。'}
 ];
+const POSTS_ALL = () => POSTS;
 const MOVES = ['徒歩','バス','電車','車','船'];
 
 const BADGES = {haru:'エキスパート：社寺'};
@@ -559,13 +594,13 @@ class Component extends DCLogic {
       day1:['food','beach','kiunkaku'], day2:['shrine','moa'], day3:[], starts:{day1:540,day2:570,day3:600}, stay:{}, mode:{}, moveMin:{}, memo:{'day1-food':'昼ごはん。早めに並ぶ'}, routeUsed:{},
       originType:'home', origin:'', pickDay:null, pickTab:'bm', pickQuery:'', toast:'', date:'2026年12月4日', title:'冬の熱海さんぽ 1日目',
       cat:'すべて', lessonId:'shrine', answers:{}, graded:false, passed:{}, intro:'', introDraft:'',
-      tool:s === 'event' ? 'event' : s === 'route' ? 'route' : null, exRegions:{}, exTags:{}, exCats:{}, exMust:false, exQuery:'', exApply:false, from:'熱海駅', to:'来宮神社', searched:s === 'route', savedRoutes:[{key:'熱海駅→来宮神社:電車',title:'熱海駅 → 来宮神社（電車＋徒歩）',to:'shrine',mode:'電車',min:11}], eventView:'cal', eventDay:null
+      tool:s === 'event' ? 'event' : s === 'route' ? 'route' : null, exRegions:{}, exTags:{}, exCats:{}, exMust:false, exQuery:'', exApply:false, menuFor:null, fromList:false, from:'熱海駅', to:'来宮神社', searched:s === 'route', savedRoutes:[{key:'熱海駅→来宮神社:電車',title:'熱海駅 → 来宮神社（電車＋徒歩）',to:'shrine',mode:'電車',min:11}], eventView:'cal', eventDay:null
     };
   }
   go(screen, extra) {
-    this.setState((st) => ({ history:[...st.history, st.screen], screen, toast:'', pickDay:null, ...(extra || {}) }));
+    this.setState((st) => ({ history:[...st.history, st.screen], screen, toast:'', pickDay:null, menuFor:null, ...(extra || {}) }));
   }
-  tab(screen, extra) { this.setState({ screen, history:[], toast:'', pickDay:null, ...(extra || {}) }); }
+  tab(screen, extra) { this.setState({ screen, history:[], toast:'', pickDay:null, menuFor:null, ...(extra || {}) }); }
   toggle(key, id) { this.setState((st) => ({ [key]:{ ...st[key], [id]:!st[key][id] } })); }
 
   renderVals() {
@@ -574,7 +609,7 @@ class Component extends DCLogic {
     const chip = (on) => `flex-shrink:0;height:36px;border-radius:999px;padding:0 14px;font-size:13px;font-weight:500;border:1px solid ${on ? '#1551bd' : '#cdd2e3'};background:${on ? '#1551bd' : '#fff'};color:${on ? '#fff' : '#141b33'}`;
     const avatar = (c) => `width:34px;height:34px;flex-shrink:0;border-radius:50%;background:${c};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700`;
     const followStyle = (on) => `height:36px;border-radius:999px;padding:0 14px;font-size:12px;font-weight:500;border:1px solid ${on ? '#cdd2e3' : '#1551bd'};background:#fff;color:${on ? '#4a5272' : '#123f98'}`;
-    const openPlace = (id) => () => this.go('map', { sel:id, full:false, mapTag:'すべて', mapQuery:'', exApply:false, toast:PLACES[id].x ? '' : 'この場所は、模式地図（熱海周辺）の範囲外です' });
+    const openPlace = (id) => () => this.go('map', { sel:id, full:true, fromList:true, mapTag:'すべて', mapQuery:'', exApply:false });
 
     const source = st.screen === 'post' ? POSTS.filter((p) => p.id === st.postSel) : POSTS.filter((p) => st.feed === 'rec' ? true : (!p.ad && st.following[p.u]));
     const openUser = (k) => () => this.go('user', { userSel:k });
@@ -591,28 +626,35 @@ class Component extends DCLogic {
     const tileBadge = (c) => `position:absolute;left:4px;bottom:4px;width:22px;height:22px;border-radius:50%;background:${c};color:#fff;border:2px solid #fff;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700`;
     const placeOrder = []; POSTS.forEach((p) => { if (placeOrder.indexOf(p.place) < 0) placeOrder.push(p.place); });
     const adPlace = {}; POSTS.forEach((p) => { if (p.ad) adPlace[p.place] = true; });
+    const dotStyle = (c) => `width:26px;height:26px;flex-shrink:0;border-radius:50%;background:${c}`;
     const placeCards = placeOrder.map((k) => {
       const pl = PLACES[k], b = !!st.saved[k];
       const ps = POSTS.filter((p) => p.place === k && !p.ad && (st.feed === 'rec' || st.following[p.u]));
       if (!ps.length) return null;
       const nr = ps.filter((p) => p.near)[0];
-      return { name:pl.name, kind:pl.kind, img:IMG[pl.img], tags:pl.tags, must:!!pl.must, ad:!!adPlace[k], near:nr ? nr.near : '', desc:pl.desc, count:ps.length,
-        saveFill:b ? '#1551bd' : 'none', saveStroke:b ? '#1551bd' : '#141b33', saveLabel:b ? '保存済み' : '場所を保存',
-        openPlace:openPlace(k), save:() => this.toggle('saved', k),
-        tiles:ps.map((p) => ({ img:IMG[p.img], user:USERS[p.u].name, initial:USERS[p.u].name[0], badge:tileBadge(USERS[p.u].c), open:() => this.go('post', { postSel:p.id }) })) };
+      return { name:pl.name, kind:pl.kind, must:!!pl.must, ad:!!adPlace[k], near:nr ? nr.near : '', desc:pl.desc, saved:b, menuOpen:st.menuFor === k,
+        photos:photosOf(k).map((im, i) => ({ img:IMG[im], open:openPlace(k), style:`flex:none;width:${i === 0 ? 290 : 170}px;height:200px;border:0;padding:0;border-radius:20px;overflow:hidden;scroll-snap-align:start;background:#eef0f7` })),
+        secs:secsOf(k).slice(0, 2).map((x) => ({ label:'# ' + x.path, style:secPill(x.path) })),
+        saveLabel:b ? '保存済み（解除）' : '場所を保存',
+        menu:() => this.setState((s) => ({ menuFor:s.menuFor === k ? null : k })),
+        openPlace:openPlace(k), save:() => this.setState((s) => ({ saved:{ ...s.saved, [k]:!s.saved[k] }, menuFor:null })),
+        plan:() => this.setState((s) => ({ day3:s.day3.includes(k) ? s.day3 : [...s.day3, k], menuFor:null, toast:'旅程の3日目に追加しました' })),
+        post:() => this.go('single', { postPlace:PLACES[k].name }),
+        tiles:ps.map((p) => ({ user:USERS[p.u].name, text:p.text, dot:dotStyle(USERS[p.u].c), open:() => this.go('post', { postSel:p.id }) })) };
     }).filter(Boolean);
     const placeGrid = placeOrder.map((k) => ({ img:IMG[PLACES[k].img], name:PLACES[k].name, open:openPlace(k) }));
 
     const exAny = (key) => Object.keys(st[key]).some((i) => st[key][i]);
-    const exMatch = (k) => { const p = PLACES[k], q = st.exQuery.trim().replace('#', '');
-      return (!exAny('exRegions') || !!st.exRegions[p.region]) && (!exAny('exCats') || !!st.exCats[p.category]) && (!exAny('exTags') || p.tags.some((t) => st.exTags[t])) && (!st.exMust || !!p.must) && (!q || (p.name + p.tags.join(' ') + p.kind).includes(q)); };
+    const exBase = (k) => { const p = PLACES[k], q = st.exQuery.trim().replace('#', '');
+      return (!exAny('exRegions') || !!st.exRegions[p.region]) && (!exAny('exTags') || p.tags.some((t) => st.exTags[t])) && (!st.exMust || !!p.must) && (!q || (p.name + p.tags.join(' ') + p.kind + p.region + p.desc).includes(q)); };
+    const exMatch = (k) => exBase(k) && (!exAny('exCats') || PLACES[k].grps.some((g) => st.exCats[g]));
     const q = st.mapQuery.trim();
     const pins = Object.keys(PLACES).filter((k) => PLACES[k].x && (!st.exApply || exMatch(k))).filter((k) => {
       const p = PLACES[k];
       return (st.mapTag === 'すべて' || (st.mapTag === 'Must Visit' ? p.must : p.tags.includes(st.mapTag))) && (!q || (p.name + p.tags.join(' ')).includes(q.replace('#', '')));
     }).map((k) => {
       const p = PLACES[k], on = st.sel === k, d = p.size;
-      return { name:p.name, glyph:p.must ? '★' : p.glyph, open:() => this.setState({ sel:k, full:false, toast:'' }),
+      return { name:p.name, glyph:p.must ? '★' : p.glyph, open:() => this.setState({ sel:k, full:false, fromList:false, toast:'' }),
         wrap:`position:absolute;left:${p.x - 70}px;top:${p.y - d}px;width:140px;display:flex;flex-direction:column;align-items:center;gap:7px;border:0;background:none;padding:0;z-index:${on ? 3 : 2}`,
         dot:`width:${d}px;height:${d}px;box-sizing:border-box;border-radius:50% 50% 4px 50%;transform:rotate(45deg);display:flex;align-items:center;justify-content:center;border:${on ? 4 : 3}px solid ${on ? '#141b33' : '#fff'};background:${p.must ? '#ffd467' : p.cat};color:${p.must ? '#141b33' : '#fff'};font-size:${Math.round(d * .4)}px;box-shadow:0 3px 8px rgba(20,27,51,.3)`,
         label:`background:#fff;border-radius:7px;padding:1px 7px;font-size:12px;font-weight:700;color:#141b33;white-space:nowrap;box-shadow:0 1px 5px rgba(20,27,51,.22)` };
@@ -620,16 +662,18 @@ class Component extends DCLogic {
     const mapChips = ['すべて','Must Visit','海','建築','夜景','展望','食べ歩き','喫茶'].map((t) => ({ label:t === 'すべて' || t === 'Must Visit' ? t : '#' + t, style:chip(st.mapTag === t) + ';box-shadow:0 2px 6px rgba(20,27,51,.12)', pick:() => this.setState({ mapTag:t, sel:null }) }));
     if (st.exApply) mapChips.unshift({ label:'検索条件を解除 ×', style:chip(true) + ';box-shadow:0 2px 6px rgba(20,27,51,.12)', pick:() => this.setState({ exApply:false }) });
 
-    let sel = { tags:[], posts:[] };
+    let sel = { secs:[], photos:[], posts:[] };
     if (st.sel) {
       const p = PLACES[st.sel], b = !!st.saved[st.sel], k = st.sel;
       const list = [['haru','午前中がおすすめ。空気が気持ちよかったです。',64],['minato','思ったより長居してしまった。また来たい。',41],['sora','駅から歩いて向かいました。道中の坂も楽しい。',23]];
-      sel = { intro:k === 'shrine', name:p.name, kind:p.kind, desc:p.desc, tags:p.tags, must:!!p.must, img:IMG[p.img],
-        saveLabel:b ? '保存済み' : '保存', saveStyle:`flex:1;height:44px;border-radius:12px;border:1.5px solid #1551bd;font-weight:500;background:${b ? '#e5edf9' : '#fff'};color:#123f98`,
+      sel = { intro:k === 'shrine', name:p.name, addr:addrOf(k), desc:p.desc, must:!!p.must,
+        photos:photosOf(k).map((im, i) => ({ img:IMG[im], style:`flex:none;width:${i === 0 ? 300 : 200}px;height:200px;object-fit:cover;border-radius:20px;scroll-snap-align:start` })),
+        secs:secsOf(k).map((x) => ({ label:'# ' + x.path, text:x.text, style:secPill(x.path) })),
+        saveLabel:b ? '保存済み' : '保存', saveStyle:`flex:1;height:44px;border-radius:999px;border:1.5px solid #1551bd;font-weight:500;background:${b ? '#e5edf9' : '#fff'};color:#123f98`,
         save:() => this.toggle('saved', k),
         plan:() => this.setState((s) => ({ day3:s.day3.includes(k) ? s.day3 : [...s.day3, k], toast:'旅程の3日目に追加しました' })),
-        posts:list.map((x, i) => { const key = k + i, on = !!st.liked[key]; return { user:USERS[x[0]].name, text:x[1], img:IMG[p.img], tags:'#' + p.tags[i % p.tags.length], likes:x[2] + (on ? 1 : 0),
-          style:`height:36px;border:0;background:none;font-weight:500;color:${on ? '#c9184a' : '#4a5272'}`, like:() => this.toggle('liked', key) }; }) };
+        posts:list.map((x, i) => { const key = k + i, on = !!st.liked[key]; return { user:USERS[x[0]].name, dot:dotStyle(USERS[x[0]].c), text:x[1], tags:'#' + p.tags[i % p.tags.length], likes:x[2] + (on ? 1 : 0),
+          style:`height:32px;border:0;background:none;font-weight:500;font-size:12px;color:${on ? '#c9184a' : '#4a5272'}`, like:() => this.toggle('liked', key) }; }) };
     }
 
     const LOGS = [
@@ -722,6 +766,17 @@ class Component extends DCLogic {
     const freq = {}; Object.keys(PLACES).forEach((k) => PLACES[k].tags.forEach((t) => { freq[t] = (freq[t] || 0) + 1; }));
     const tagList = Object.keys(freq).sort((a, b) => freq[b] - freq[a] || a.localeCompare(b)).slice(0, 14);
     const exKeys = Object.keys(PLACES).filter(exMatch);
+    const outline = (on) => `flex:none;display:flex;align-items:center;gap:8px;height:42px;box-sizing:border-box;border-radius:999px;border:1px solid ${on ? '#9aa3b8' : '#d3d7e3'};background:#fff;padding:0 ${on ? 12 : 10}px 0 ${on ? 14 : 10}px`;
+    const tint = (c, on) => on ? `border-radius:8px;padding:3px 12px;font-size:14px;background:${c[0]};color:${c[1]}` : `padding:3px 6px;font-size:14px;color:#4a5272`;
+    const plainChip = (key, label, c) => ({ text:label, on:!!st[key][label], wrap:outline(!!st[key][label]), label:tint(c || ['#eef0f7', '#2a3045'], !!st[key][label]), pick:flip(key, label) });
+    const exRegionChips = REGIONS.map((r) => plainChip('exRegions', r, ['#e6edfb', '#2b4fa6']));
+    const exGenreChips = GROUPS.map((g) => plainChip('exCats', g, GC[g]));
+    const exTagChips = tagList.map((t) => { const on = !!st.exTags[t]; return { text:'#' + t, on, wrap:outline(on), label:on ? 'border-radius:8px;padding:3px 12px;font-size:14px;background:#7a7f8c;color:#fff' : 'padding:3px 6px;font-size:14px;color:#4a5272', pick:flip('exTags', t) }; });
+    const resItem = (k) => ({ name:PLACES[k].name, must:!!PLACES[k].must, cat:PLACES[k].category, pill:`display:inline-block;border-radius:6px;padding:0 7px;font-size:11px;background:${GC[PLACES[k].category][0]};color:${GC[PLACES[k].category][1]}`, desc:PLACES[k].desc, img:IMG[PLACES[k].img], open:openPlace(k) });
+    const selGenres = GROUPS.filter((g) => st.exCats[g]);
+    const exGroups = selGenres.length
+      ? selGenres.map((g) => ({ hasHead:true, noHead:false, text:g, wrap:outline(true), label:tint(GC[g], true), pick:flip('exCats', g), items:Object.keys(PLACES).filter((k) => exBase(k) && PLACES[k].grps.indexOf(g) >= 0).map(resItem) }))
+      : [{ hasHead:false, noHead:true, text:'', wrap:'', label:'', pick:() => {}, items:exKeys.map(resItem) }];
     const catColor = (c) => (CATS.find((x) => x[0] === c) || [0, '#1551bd'])[1];
     const exDots = exKeys.filter((k) => PLACES[k].x).map((k) => ({ L:Math.round(PLACES[k].x * .867), T:Math.round((PLACES[k].y - 190) * .867), k })).filter((d) => d.T > 4 && d.T < 252).map((d) => ({ style:`position:absolute;left:${d.L - 9}px;top:${d.T - 9}px;width:18px;height:18px;box-sizing:border-box;border-radius:50%;border:3px solid #fff;background:${PLACES[d.k].must ? '#ffd467' : catColor(PLACES[d.k].category)};box-shadow:0 1px 4px rgba(0,0,0,.4)` }));
     const toolDone = { route:'経路検索', event:'イベント検索' };
@@ -731,13 +786,10 @@ class Component extends DCLogic {
     return {
       isHome:is('timeline'), isList:st.view === 'tl', isGrid:is('timeline') && st.view === 'grid', isPost:is('post'), showFeed:is('post'), showPlaces:is('timeline') && st.view === 'tl', placeCards, showFollowing:is('timeline') && st.feed === 'fol', isUser:is('user'), isLearn:is('learn'), isArticle:is('article'), isQuiz:is('quiz'), isTools:is('tools'), isExplore:is('explore'), isMap:is('map'), isRecord:is('record'), isSearch:is('search'), isSaved:is('saved'), isJournal:is('journal'), isSingle:is('single'), isMulti:is('multi'),
       feedTabs:[['rec','おすすめ'],['fol','フォロー中']].map((t) => ({ label:t[1], style:`flex:1;height:44px;border:0;background:none;font-weight:700;border-bottom:3px solid ${st.feed === t[0] ? '#1551bd' : 'transparent'};color:${st.feed === t[0] ? '#123f98' : '#5d6580'}`, pick:() => this.setState({ feed:t[0] }) })),
-      exRegionChips:REGIONS.map((r) => ({ label:r, style:chip(!!st.exRegions[r]), pick:flip('exRegions', r) })),
-      exCatChips:CATS.map((c) => ({ label:c[0], style:chip(!!st.exCats[c[0]]), pick:flip('exCats', c[0]) })),
-      exTagChips:tagList.map((t) => ({ label:'#' + t, style:chip(!!st.exTags[t]), pick:flip('exTags', t) })),
-      exMustStyle:`align-self:flex-start;height:40px;border-radius:999px;padding:0 16px;font-size:13px;font-weight:500;border:1px solid ${st.exMust ? '#e0a800' : '#cdd2e3'};background:${st.exMust ? '#ffd467' : '#fff'};color:#141b33`, toggleMust:() => this.setState({ exMust:!st.exMust }),
+      exRegionChips, exGenreChips, exTagChips, exGroups,
+      exMustStyle:`height:40px;border-radius:999px;padding:0 16px;font-size:13px;font-weight:500;border:1px solid ${st.exMust ? '#e0a800' : '#cdd2e3'};background:${st.exMust ? '#ffd467' : '#fff'};color:#141b33`, toggleMust:() => this.setState({ exMust:!st.exMust }),
       exQuery:st.exQuery, setExQuery:(e) => this.setState({ exQuery:e.target.value }), exCount:exKeys.length, exEmpty:exKeys.length === 0, exDots,
-      exResults:exKeys.map((k) => ({ name:PLACES[k].name, must:!!PLACES[k].must, sub:PLACES[k].region + '・' + PLACES[k].category, tags:PLACES[k].tags.map((t) => '#' + t).join(' '), img:IMG[PLACES[k].img], open:openPlace(k) })),
-      exClear:() => this.setState({ exRegions:{}, exTags:{}, exCats:{}, exMust:false, exQuery:'' }),
+            exClear:() => this.setState({ exRegions:{}, exTags:{}, exCats:{}, exMust:false, exQuery:'' }),
       goExMap:() => this.go('map', { sel:null, full:false, mapTag:'すべて', mapQuery:'', exApply:true, toast:'' }),
       posts, grid:placeGrid, followingUsers, person,
       homeViews:icoTabs('view', [['tl','タイムライン','M4 5h16v6H4zM4 14h16v5H4z'],['grid','画像グリッド','M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z']]), savedTabs:tabs('savedTab', [['bm','ブックマーク'],['like','いいね']]),
@@ -767,8 +819,8 @@ class Component extends DCLogic {
       goLearn:() => this.tab('learn'), goTools:() => this.tab('tools', { tool:null }), goExplore:() => this.tab('explore', { exApply:false }),
       pins, mapChips, mapQuery:st.mapQuery, setMapQuery:(e) => this.setState({ mapQuery:e.target.value, sel:null }),
       sel, hasSheet:!!st.sel, noSheet:!st.sel, sheetFull:st.full, sheetPeek:!st.full,
-      sheetStyle:`position:absolute;left:0;right:0;bottom:0;height:${st.full ? 768 : 380}px;z-index:10;background:#fff;border-radius:${st.full ? 0 : 22}px ${st.full ? 0 : 22}px 0 0;box-shadow:0 -6px 24px rgba(20,27,51,.2);display:flex;flex-direction:column`,
-      toggleSheet:() => this.setState({ full:!st.full }), closeSheet:() => this.setState({ sel:null, full:false }),
+      sheetStyle:`position:absolute;left:0;right:0;bottom:0;height:${st.full ? 760 : 520}px;z-index:10;background:#fff;border-radius:26px 26px 0 0;box-shadow:0 -6px 24px rgba(20,27,51,.2);display:flex;flex-direction:column`,
+      toggleSheet:() => this.setState({ full:!st.full }), closeSheet:() => this.setState((s) => s.fromList && s.history.length ? { screen:s.history[s.history.length - 1], history:s.history.slice(0, -1), sel:null, full:false, fromList:false, toast:'' } : { sel:null, full:false }),
       recTabs:icoTabs('rec', [['log','記録','M12 7v5l3 2M3 12a9 9 0 1 0 3-6.7M3 4v4h4'],['post','投稿','M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z'],['plan','計画','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4']]),
       recLog:st.rec === 'log', recPost:st.rec === 'post', recPlan:st.rec === 'plan',
       logs, editing:st.editing, editLabel:st.editing ? '完了' : '編集（連結・分割）', toggleEdit:() => this.setState({ editing:!st.editing, picked:{}, toast:'' }),
